@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How LSU Will Win a National Championship Next Year</title>
+
+  <!-- Fun Southern Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka+One&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* -------- BACKGROUND TIGER STRIPES -------- */
+    body {
+      margin: 0;
+      padding: 0;
+      color: #fdd023;
+      font-family: 'Fredoka One', cursive;
+
+      background: repeating-linear-gradient(
+        45deg,
+        #2f2c82 0px,
+        #2f2c82 80px,
+        #1e1b5c 80px,
+        #1e1b5c 130px
+      );
+      background-attachment: fixed;
+    }
+
+    /* -------- ANIMATED GLOWING BORDERS -------- */
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #fdd023; }
+      50% { box-shadow: 0 0 25px #ffef81; }
+      100% { box-shadow: 0 0 10px #fdd023; }
+    }
+
+    .glow {
+      animation: glow 2s infinite;
+    }
+
+    /* -------- HEADER -------- */
+    h1 {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 4em;
+      text-shadow: 4px 4px 6px #000;
+      font-family: 'Luckiest Guy', cursive;
+    }
+
+    /* -------- MAIN CONTAINER -------- */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 18px;
+      border: 4px solid #fdd023;
+      animation: glow 3s infinite;
+    }
+
+    /* -------- HEADERS -------- */
+    h2 {
+      border-left: 8px solid #fdd023;
+      padding-left: 15px;
+      margin-top: 40px;
+      font-size: 2em;
+      font-family: 'Luckiest Guy', cursive;
+    }
+
+    /* -------- LISTS -------- */
+    ul {
+      line-height: 2em;
+      font-size: 1.3em;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 12px;
+      padding: 10px 15px;
+      background: rgba(0,0,0,0.35);
+      border-left: 6px solid #fdd023;
+      border-radius: 8px;
+    }
+
+    li::before {
+      content: "🐅 ";
+      font-size: 1.2em;
+    }
+
+    /* -------- CLAW MARKS -------- */
+    .claw {
+      position: relative;
+      overflow: visible;
+    }
+
+    .claw::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 120px;
+      height: 120px;
+      background-image:
+        linear-gradient(135deg, transparent 40%, #ffcc00 40% 50%, transparent 50%),
+        linear-gradient(135deg, transparent 55%, #ffcc00 55% 63%, transparent 63%),
+        linear-gradient(135deg, transparent 70%, #ffcc00 70% 78%, transparent 78%);
+      background-size: 120px 120px;
+      opacity: 0.8;
+      transform: rotate(-20deg);
+    }
+
+    /* -------- INFO BOX -------- */
+    .info-box {
+      padding: 20px;
+      border: 3px solid #fdd023;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      margin: 25px 0;
+      font-size: 1.2em;
+    }
+
+    /* -------- LINKS -------- */
+    a {
+      color: #ffe570;
+      text-decoration: none;
+      font-family: 'Fredoka One', cursive;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* -------- FOOTER -------- */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-bottom: 30px;
+      font-size: 1.4em;
+      font-family: 'Luckiest Guy';
+    }
+
+    /* -------- ROAR BUTTON -------- */
+    #roarBtn {
+      display: block;
+      margin: 20px auto;
+      background: #fdd023;
+      color: #2f2c82;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.4em;
+      font-family: 'Luckiest Guy';
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #roarBtn:hover {
+      transform: scale(1.1);
+      background: #fff38a;
+    }
+
+  </style>
+</head>
+
+
+<body>
+    <div class="badge">
+  Menu: <a href="index.html">Home</a>
+</div>
+
+  <h1>🐯💜 How LSU Will Win a Natty Next Year 💛🐯</h1>
+
+  <!-- ROARING TIGER BUTTON -->
+  <button id="roarBtn">🐯 CLICK FOR TIGER ROAR 🐯</button>
+  <audio id="roarSound">
+    <source src="https://upload.wikimedia.org/wikipedia/commons/0/05/Tiger_snarl.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    const roarBtn = document.getElementById("roarBtn");
+    const roarSound = document.getElementById("roarSound");
+
+    roarBtn.addEventListener("click", () => {
+      roarSound.currentTime = 0;
+      roarSound.play();
+    });
+  </script>
+
+  <div class="container glow claw">
+
+    <h2>🐅 Key Tigers Ready to Roar</h2>
+    <div class="info-box">
+      <ul>
+        <li>Breakout QB ready to toss bombs like Mardi Gras beads 🎉</li>
+        <li>Receivers FAST enough to outrun a swamp hurricane</li>
+        <li>RBs built like tanks but run like deer</li>
+        <li>Defensive monsters with SEC-sized aggression</li>
+        <li>Veteran leaders who bring the grit, grind, and growl 🐯</li>
+      </ul>
+    </div>
+
+    <h2>🔥 Lane Kiffin Bringing the Bayou Heat</h2>
+    <div class="info-box">
+      <p>
+        Lane Kiffin is basically delivering an **offensive fireworks show** to Baton Rouge.  
+        Trick plays? Yup.  
+        Deep balls? Constant.  
+        Chaos? Absolutely.  
+        His energy electrifies the program like a Saturday night in Death Valley.  
+      </p>
+    </div>
+
+    <h2>💜 Why LSU Is Built to Take Over</h2>
+    <ul>
+      <li>Offense hotter than Cajun seasoning 🌶️</li>
+      <li>Recruits flying in like mosquitoes in July</li>
+      <li>Defense rebuilding into a wall of purple pain</li>
+      <li>Kiffin’s swagger + LSU tradition = championship formula</li>
+      <li>Death Valley magic… the REAL cheat code 🌙🐯</li>
+    </ul>
+
+    <h2>📘 Want More Tiger Talk?</h2>
+    <div class="info-box">
+      <ul>
+        <li><a href="https://lsusports.net" target="_blank">Official LSU Athletics</a></li>
+        <li><a href="https://www.si.com/college/lsu" target="_blank">Sports Illustrated – LSU</a></li>
+        <li><a href="https://www.theadvocate.com/baton_rouge/sports/lsu/" target="_blank">The Advocate – LSU Sports</a></li>
+        <li><a href="https://www.espn.com/college-football/team/_/id/99/lsu-tigers" target="_blank">ESPN – LSU Tigers</a></li>
+      </ul>
+    </div>
+
+    <footer>🐯💜 GEAUX TIGERS!!! 💛🐯</footer>
+
+  </div>
+
+</body>
+</html>

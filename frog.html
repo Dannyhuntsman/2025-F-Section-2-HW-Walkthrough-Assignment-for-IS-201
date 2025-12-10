@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frog Eats Flies Game</title>
+
+<style>
+    body {
+        background: linear-gradient(#4fa3ff, #1b5faa);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        color: #e6ffb3;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 2.5em;
+        text-shadow: 3px 3px 5px #003366;
+    }
+
+    #gameContainer {
+        margin: 20px auto;
+        width: 500px;
+        position: relative;
+    }
+
+    canvas {
+        background: #3b7f3b;
+        border: 5px solid #a4ff74;
+        box-shadow: 0 0 20px #000;
+        border-radius: 10px;
+    }
+
+    #score {
+        font-size: 1.4em;
+        margin: 10px;
+    }
+
+    #speedControl {
+        margin-top: 10px;
+    }
+
+    input[type=range] {
+        width: 250px;
+    }
+
+    #startBtn {
+        padding: 10px 25px;
+        background: #e6ffb3;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.3em;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 15px;
+        color: #004400;
+        box-shadow: 2px 2px 5px black;
+    }
+
+    #startBtn:hover {
+        background: #f5ffce;
+    }
+
+    /* Lily pad styling around game area */
+    .lilypad {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background: radial-gradient(circle, #7aff7a, #3d8f3d);
+        border-radius: 50%;
+        opacity: 0.6;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>🐸 Frog Eats Flies 🪰</h1>
+
+<div id="score">Score: 0</div>
+
+<!-- Start Button -->
+<button id="startBtn">Start Game</button>
+
+<div id="speedControl">
+    Speed: <span id="speedLabel">5</span><br>
+    <input type="range" min="1" max="10" value="5" id="speedSlider">
+</div>
+
+<div id="gameContainer">
+    <!-- Decorative lily pads -->
+    <div class="lilypad" style="top:-20px; left:-30px;"></div>
+    <div class="lilypad" style="top:-30px; right:-30px;"></div>
+    <div class="lilypad" style="bottom:-20px; left:-30px;"></div>
+    <div class="lilypad" style="bottom:-30px; right:-30px;"></div>
+
+    <canvas id="gameCanvas" width="500" height="500"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let speed = 5;
+    let gameLoop = null;
+
+    let frog = { x: 250, y: 250, size: 20 };
+    let fly = { x: 100, y: 100, size: 10 };
+
+    let score = 0;
+    let direction = { x: 0, y: 0 };
+
+    // Draw frog
+    function drawFrog() {
+        ctx.fillStyle = "lime";
+        ctx.beginPath();
+        ctx.arc(frog.x, frog.y, frog.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Frog eyes
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(frog.x - 7, frog.y - 10, 4, 0, Math.PI * 2);
+        ctx.arc(frog.x + 7, frog.y - 10, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.arc(frog.x - 7, frog.y - 10, 2, 0, Math.PI * 2);
+        ctx.arc(frog.x + 7, frog.y - 10, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Draw fly
+    function drawFly() {
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.arc(fly.x, fly.y, fly.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wings
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.ellipse(fly.x - 6, fly.y - 6, 6, 3, 0, 0, Math.PI * 2);
+        ctx.ellipse(fly.x + 6, fly.y - 6, 6, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Move frog
+    function moveFrog() {
+        frog.x += direction.x * speed;
+        frog.y += direction.y * speed;
+
+        // Stay inside the pond
+        if (frog.x < frog.size) frog.x = frog.size;
+        if (frog.x > canvas.width - frog.size) frog.x = canvas.width - frog.size;
+        if (frog.y < frog.size) frog.y = frog.size;
+        if (frog.y > canvas.height - frog.size) frog.y = canvas.height - frog.size;
+    }
+
+    // Collision check
+    function collision() {
+        const dist = Math.hypot(frog.x - fly.x, frog.y - fly.y);
+        return dist < frog.size + fly.size;
+    }
+
+    // Random fly location
+    function newFly() {
+        fly.x = Math.random() * (canvas.width - 40) + 20;
+        fly.y = Math.random() * (canvas.height - 40) + 20;
+    }
+
+    function gameFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        moveFrog();
+        drawFrog();
+        drawFly();
+
+        if (collision()) {
+            score++;
+            document.getElementById("score").innerText = "Score: " + score;
+            newFly();
+        }
+    }
+
+    function startGame() {
+        score = 0;
+        frog.x = 250;
+        frog.y = 250;
+        direction = { x: 0, y: 0 };
+
+        if (gameLoop) clearInterval(gameLoop);
+        gameLoop = setInterval(gameFrame, 80);
+    }
+
+    // Start button
+    document.getElementById("startBtn").onclick = startGame;
+
+    // Speed slider
+    document.getElementById("speedSlider").oninput = function () {
+        speed = Number(this.value);
+        document.getElementById("speedLabel").innerText = speed;
+    };
+
+    // Controls
+    document.addEventListener("keydown", e => {
+        if (e.key === "ArrowUp") direction = { x: 0, y: -1 };
+        if (e.key === "ArrowDown") direction = { x: 0, y: 1 };
+        if (e.key === "ArrowLeft") direction = { x: -1, y: 0 };
+        if (e.key === "ArrowRight") direction = { x: 1, y: 0 };
+    });
+</script>
+
+</body>
+</html>
